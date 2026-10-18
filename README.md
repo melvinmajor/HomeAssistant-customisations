@@ -45,7 +45,6 @@ A Sonoff Dongle Plus MG24 antenna is plugged to cover Matter over Thread, Zigbee
 | Custom brand icons              | Yes    |           | x           |
 | Decluttering Card               | Yes    |           | x           |
 | Default Dashboard               | Yes    |           | x           |
-| F1 Sensor                       | Yes    |           | x           |
 | fold-entity-row                 | Yes    |           | x           |
 | HACS                            | Yes    |           | x           |
 | Home Assistant Swipe Navigation | Yes    |           | x           |
@@ -66,7 +65,6 @@ A Sonoff Dongle Plus MG24 antenna is plugged to cover Matter over Thread, Zigbee
 | UI Lovelace Minimalist          | Yes    |           | x           |
 | View Assist                     | Yes    |           | x           |
 | View Assist Companion App       | Yes    |           | x           |
-| Weather Chart Card              | Yes    |           | x           |
 
 **Specifically for Bubble Card:**
 
