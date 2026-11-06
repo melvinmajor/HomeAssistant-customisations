@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 09/10/2026 (DD/MM/YYYY)
+# Last updated: 06/11/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -12,7 +12,7 @@ decluttering_templates:
     card:
       type: custom:m3-nav-card
       style: floating
-      label_position: below
+      label_position: right
       items:
         - name: Shortcuts
           icon: mdi:lifebuoy
@@ -54,7 +54,7 @@ decluttering_templates:
               name: Restart HA
               icon: mdi:power
           badge: {}
-      label_visibility: always
+      label_visibility: active_only
       size: 1
       icon_visibility: always
       item_background: false
@@ -684,8 +684,7 @@ views:
                 card_layout: normal
                 sub_button:
                   main:
-                    - entity: >-
-                        sensor.laundry_room_grillplats_plug_washing_machine_status
+                    - entity: sensor.laundry_room_grillplats_plug_washing_machine_status
                       icon: mdi:timelapse
                       visibility: []
                       show_background: false
@@ -1525,21 +1524,26 @@ views:
               bottom: []
             cards:
               - type: custom:m3-printer-card
-                entity: sensor.a1_03919c452905439_etape_actuelle
+                entity: sensor.x2d_20p5bj662600900_current_stage
                 show_camera: true
                 camera_live: false
                 camera_refresh: 10
                 icon: phu:bambu-lab-alt
-                name: Printgineer
-                collapsible: false
+                name: X2D
+                collapsible: true
                 default_collapsed: true
                 collapse_memory: device
                 collapse_blocks:
                   - camera
+                  - speed
+                  - ams
                 accessories:
                   - entity: light.3d_printer
                     name: Switch
                     icon: phu:plug-eu
+                card_version: 2.6.0
+                detail_mode: sheet
+                camera_entity: image.x2d_20p5bj662600900_cover_image
             popup_mode: centered
             with_bottom_offset: true
             full_width_on_mobile: false
@@ -2366,54 +2370,16 @@ views:
             name: Google Nest Cam - Living room
             image: /api/image/serve/6be493b22bba97857d5f36daff76faaa/512x512
             aspect_ratio: '16:9'
-          - type: custom:bubble-card
-            card_type: button
-            button_type: switch
-            sub_button:
-              main: []
-              bottom: []
-            entity: input_boolean.f1_track_status_light
-            name: F1 track status automation
-            icon: ''
-            show_state: true
-            modules:
-              - icon_color
-              - frosted_glass
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            icon_color:
-              color: white
-            frosted_glass:
-              icon_background: dark
-              border: bubble
-              opacity: 0.6
-              icon_shadow: false
-              main_shadow: false
-              blur: 20
-            styles: |-
-              .bubble-button-card-container {
-                background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-              }
           - type: heading
             icon: phu:irobot
             heading_style: title
             heading: Cleaning robot
-          - type: tile
-            entity: vacuum.millenium_vacuum
-            name:
-              type: device
-            vertical: false
-            features:
-              - type: vacuum-commands
-            features_position: bottom
           - type: markdown
             content: |
               {{ states('sensor.millenium_status_message') }}
             grid_options:
-              columns: 6
               rows: 2
+              columns: 12
             title: Status message
             card_mod:
               style: |
@@ -2453,8 +2419,7 @@ views:
       repeat: no-repeat
       attachment: fixed
       image:
-        media_content_id: >-
-          media-source://media_source/local/backgrounds/snow-mountains-5120x2880.jpg
+        media_content_id: media-source://media_source/local/backgrounds/snow-mountains-5120x2880.jpg
         media_content_type: image/jpeg
         metadata:
           title: snow-mountains-5120x2880.jpg
@@ -2634,8 +2599,7 @@ views:
       repeat: no-repeat
       attachment: fixed
       image:
-        media_content_id: >-
-          media-source://media_source/local/backgrounds/microsoft-surface-green-abstract-3840x2160.jpg
+        media_content_id: media-source://media_source/local/backgrounds/microsoft-surface-green-abstract-3840x2160.jpg
         media_content_type: image/jpeg
         metadata:
           title: microsoft-surface-green-abstract-3840x2160.jpg
@@ -2873,8 +2837,7 @@ views:
                   - type: custom:bubble-card
                     card_type: button
                     button_type: state
-                    entity: >-
-                      sensor.volvo_ex30_trip_automatic_average_energy_consumption
+                    entity: sensor.volvo_ex30_trip_automatic_average_energy_consumption
                     name: Avg. consumption
                     button_action:
                       hold_action:
@@ -3211,8 +3174,7 @@ views:
       repeat: no-repeat
       attachment: fixed
       image:
-        media_content_id: >-
-          media-source://media_source/local/backgrounds/microsoft-surface-brown-abstract-3840x2160.jpg
+        media_content_id: media-source://media_source/local/backgrounds/microsoft-surface-brown-abstract-3840x2160.jpg
         media_content_type: image/jpeg
         metadata:
           title: microsoft-surface-brown-abstract-3840x2160.jpg
@@ -3258,8 +3220,7 @@ views:
       repeat: no-repeat
       attachment: fixed
       image:
-        media_content_id: >-
-          media-source://media_source/local/backgrounds/microsoft-surface-metallic-abstract-3840x2160.jpg
+        media_content_id: media-source://media_source/local/backgrounds/microsoft-surface-metallic-abstract-3840x2160.jpg
         media_content_type: image/jpeg
         metadata:
           title: microsoft-surface-metallic-abstract-3840x2160.jpg
@@ -3398,8 +3359,7 @@ views:
                   - type: custom:bubble-card
                     card_type: button
                     button_type: state
-                    entity: >-
-                      binary_sensor.rax120jarvis_gateway_etat_du_reseau_etendu_wan
+                    entity: binary_sensor.rax120jarvis_gateway_etat_du_reseau_etendu_wan
                     name: Network state
                     icon: mdi:router-wireless-settings
                     force_icon: false
@@ -3426,8 +3386,7 @@ views:
                 entities:
                   - entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement
                     name: Download
-                  - entity: >-
-                      sensor.rax120jarvis_gateway_vitesse_de_telechargement_montant
+                  - entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement_montant
                     name: Upload
                 logarithmic_scale: false
                 title: Router bandwith usage
@@ -3595,12 +3554,22 @@ views:
               .bubble-button-card-container {
                 background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
               }
-          - type: custom:ha-bambulab-print_control-card
-            printer: 3c9267e47d7aa4e0fc877665539ca33e
-          - type: custom:ha-bambulab-print_status-card
-            printer: 3c9267e47d7aa4e0fc877665539ca33e
-            style: simple
-            custom_power: light.3d_printer
+          - type: custom:m3-printer-card
+            entity: sensor.x2d_20p5bj662600900_current_stage
+            show_camera: true
+            camera_live: false
+            camera_refresh: 10
+            icon: phu:bambu-lab-alt
+            name: X2D
+            collapsible: true
+            default_collapsed: true
+            collapse_memory: device
+            collapse_blocks:
+              - camera
+              - ams
+            card_version: 2.6.0
+            detail_mode: sheet
+            camera_entity: image.x2d_20p5bj662600900_cover_image
       - type: grid
         cards:
           - type: heading
