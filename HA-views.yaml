@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 06/11/2026 (DD/MM/YYYY)
+# Last updated: 11/11/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -78,28 +78,24 @@ decluttering_templates:
       max_width: fit
   home_temperature_graph:
     card:
-      type: custom:mini-graph-card
-      name: Home temperature
+      type: custom:m3-multi-graph-card
+      card_version: 2.7.1
+      auto_discover: false
       entities:
-        - entity: sensor.netatmo_iaq_temperature
-          name: Living room
+        - sensor.netatmo_iaq_temperature
         - entity: sensor.radiator_thermostat_w600_temperature
-          name: Entrance
+          color: '#00A4EF'
         - entity: sensor.radiator_thermostat_w600_temperature_2
-          name: Office
+          color: '#F25022'
         - entity: sensor.radiator_thermostat_w600_temperature_3
-          name: Bathroom
+          color: '#9B59B6'
         - entity: sensor.radiator_thermostat_w600_temperature_4
-          name: Bedroom
-      show:
-        labels: true
-        labels_secondary: true
-      animate: false
-      line_width: 3
-      decimals: 1
-      hour24: true
-      unit: °C
-      font_size: 90
+          color: '#FFB900'
+      ranges:
+        - 24h
+        - 7d
+        - 30d
+      show_focus_range: false
   waste_badge:
     card:
       type: custom:mushroom-template-badge
@@ -110,6 +106,45 @@ decluttering_templates:
         {{ strptime(states('[[entity]]'), '%Y-%m-%d').strftime('%a %d %b') }}
       tap_action:
         action: more-info
+  3dprinter_onoff_card:
+    card:
+      type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: light.3d_printer
+      icon: phu:bambu-lab-alt
+      use_accent_color: false
+      force_icon: false
+      tap_action:
+        action: more-info
+      button_action:
+        hold_action:
+          action: none
+      modules:
+        - frosted_glass
+      frosted_glass:
+        icon_background: dark
+        border: bubble
+        opacity: 0.6
+      sub_button:
+        main:
+          - entity: light.3d_printer
+            show_name: false
+            icon: mdi:power
+            light_background: true
+            state_background: true
+            show_background: true
+            tap_action:
+              action: toggle
+        bottom: []
+      styles: |-
+        .bubble-sub-button.background-on {
+          background-color: rgb(0, 174, 66);
+        }
+        .bubble-button-card-container {
+          background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
+        }
+      state_content: state
   climate_card:
     card:
       type: custom:bubble-card
@@ -1523,10 +1558,12 @@ views:
               main: []
               bottom: []
             cards:
+              - type: custom:decluttering-card
+                template: 3dprinter_onoff_card
               - type: custom:m3-printer-card
                 entity: sensor.x2d_20p5bj662600900_current_stage
                 show_camera: true
-                camera_live: false
+                camera_live: true
                 camera_refresh: 10
                 icon: phu:bambu-lab-alt
                 name: X2D
@@ -1535,15 +1572,10 @@ views:
                 collapse_memory: device
                 collapse_blocks:
                   - camera
-                  - speed
                   - ams
-                accessories:
-                  - entity: light.3d_printer
-                    name: Switch
-                    icon: phu:plug-eu
                 card_version: 2.6.0
                 detail_mode: sheet
-                camera_entity: image.x2d_20p5bj662600900_cover_image
+                camera_entity: camera.x2d_20p5bj662600900_camera
             popup_mode: centered
             with_bottom_offset: true
             full_width_on_mobile: false
@@ -2277,7 +2309,7 @@ views:
           - type: custom:m3-weather-card
             entity: weather.irm
             glass_background: true
-            card_version: 2.3.2
+            card_version: 2.7.1
             show_days_toggle: true
             chips:
               - uv_index
@@ -2291,6 +2323,7 @@ views:
             show_hourly_icons: true
             show_hourly_temperatures: true
             show_temp_axis: false
+            detail_mode: more_info
       - type: grid
         cards:
           - entities:
@@ -3238,9 +3271,9 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Raspberry Pi 4
+            heading: System Monitor
             heading_style: title
-            icon: phu:raspberry-pi
+            icon: phu:ha-blue
           - type: horizontal-stack
             cards:
               - type: custom:bubble-card
@@ -3327,70 +3360,66 @@ views:
                 state_content: state
             grid_options:
               rows: auto
+            visibility:
+              - condition: state
+                entity_id: input_boolean.dev_mode
+                state:
+                  - 'on'
+          - type: custom:m3-system-card
+            source: systemmonitor
+            auto_discover: false
+            exclude_mounts: []
+            card_version: 2.7.1
+            max_visible: 4
+            show_cpu: true
+            show_memory: true
+            show_temperature: true
+            show_network: true
+            show_uptime: true
+            show_sync: true
+            name: Raspberry Pi 4
+            icon: phu:raspberry-pi
+            detail_mode: sheet
           - type: heading
             heading: Network
             heading_style: title
             icon: mdi:router-network-wireless
-          - type: vertical-stack
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: switch
-                    entity: button.source_start_plc_pairing
-                    card_layout: large
-                    name: Start PLC pairing
-                    force_icon: false
-                    icon: mdi:plus-network-outline
-                    modules:
-                      - frosted_glass
-                    frosted_glass:
-                      icon_background: dark
-                      border: bubble
-                      opacity: 0.6
-                    sub_button:
-                      main: []
-                      bottom: []
-                    styles: |-
-                      .bubble-button-card-container {
-                        background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-                      }
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: state
-                    entity: binary_sensor.rax120jarvis_gateway_etat_du_reseau_etendu_wan
-                    name: Network state
-                    icon: mdi:router-wireless-settings
-                    force_icon: false
-                    modules:
-                      - frosted_glass
-                    frosted_glass:
-                      icon_background: dark
-                      border: bubble
-                      opacity: 0.6
-                    button_action:
-                      hold_action:
-                        action: none
-                    show_last_changed: false
-                    show_last_updated: false
-                    show_attribute: false
-                    sub_button:
-                      main: []
-                      bottom: []
-                    styles: |-
-                      .bubble-button-card-container {
-                        background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-                      }
-              - type: history-graph
-                entities:
-                  - entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement
-                    name: Download
-                  - entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement_montant
-                    name: Upload
-                logarithmic_scale: false
-                title: Router bandwith usage
-                hours_to_show: 8
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: button.source_start_plc_pairing
+            card_layout: large
+            name: Press to start PLC pairing
+            force_icon: false
+            icon: mdi:plus-network-outline
+            modules:
+              - frosted_glass
+            frosted_glass:
+              icon_background: dark
+              border: bubble
+              opacity: 0.6
+            sub_button:
+              main: []
+              bottom: []
+            styles: |-
+              .bubble-button-card-container {
+                background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
+              }
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: custom:m3-router-card
+            auto_discover: false
+            entity: binary_sensor.rax120jarvis_gateway_etat_du_reseau_etendu_wan
+            card_version: 2.7.1
+            name: Nighthawk router
+            download_entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement
+            show_throughput: true
+            show_sparkline: true
+            peak_chip: true
+            spark_points: 40
+            spark_history_minutes: 60
+            upload_entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement_montant
       - type: grid
         cards:
           - type: heading
@@ -3515,49 +3544,12 @@ views:
             heading: 3D Printer
             heading_style: title
             icon: phu:bambu-lab-alt
-          - type: custom:bubble-card
-            card_type: button
-            button_type: state
-            entity: light.3d_printer
-            icon: phu:bambu-lab-alt
-            use_accent_color: false
-            force_icon: false
-            show_state: true
-            show_last_changed: false
-            show_attribute: false
-            tap_action:
-              action: more-info
-            button_action:
-              hold_action:
-                action: none
-            modules:
-              - frosted_glass
-            frosted_glass:
-              icon_background: dark
-              border: bubble
-              opacity: 0.6
-            sub_button:
-              main:
-                - entity: light.3d_printer
-                  show_name: false
-                  icon: mdi:power
-                  light_background: true
-                  state_background: true
-                  show_background: true
-                  tap_action:
-                    action: toggle
-              bottom: []
-            styles: |-
-              .bubble-sub-button.background-on {
-                background-color: rgb(0, 174, 66);
-              }
-              .bubble-button-card-container {
-                background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-              }
+          - type: custom:decluttering-card
+            template: 3dprinter_onoff_card
           - type: custom:m3-printer-card
             entity: sensor.x2d_20p5bj662600900_current_stage
             show_camera: true
-            camera_live: false
+            camera_live: true
             camera_refresh: 10
             icon: phu:bambu-lab-alt
             name: X2D
@@ -3569,7 +3561,7 @@ views:
               - ams
             card_version: 2.6.0
             detail_mode: sheet
-            camera_entity: image.x2d_20p5bj662600900_cover_image
+            camera_entity: camera.x2d_20p5bj662600900_camera
       - type: grid
         cards:
           - type: heading
