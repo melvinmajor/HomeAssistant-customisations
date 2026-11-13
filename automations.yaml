@@ -1,7 +1,7 @@
 ## Home Assistant automations.yaml configuration file.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 28/09/2026 (DD/MM/YYYY)
+# Last updated: 13/11/2026 (DD/MM/YYYY)
 
 - id: '1726612228090'
   alias: Entrance light motion at night
@@ -984,21 +984,6 @@
       - light.friday
     enabled: false
   mode: single
-- id: '1771093293977'
-  alias: F1 Track Status Light
-  description: ''
-  conditions:
-  - condition: state
-    entity_id: input_boolean.f1_track_status_light
-    state: 'on'
-  use_blueprint:
-    path: EvertJob/f1.yaml
-    input:
-      session_status_sensor: sensor.f1_session_status
-      track_status_sensor: sensor.f1_track_status
-      media_player: media_player.google_tv
-      light_entity: light.hue_play_bar
-      do_not_disturb: disabled
 - id: '1774119366601'
   alias: Cat fountain filter reminder - 8:30PM
   description: ''
@@ -1252,35 +1237,6 @@
     action: timer.start
     data: {}
   mode: restart
-- id: '1779720326227'
-  alias: Scene - Restore TV lights after F1
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - sensor.f1_current_session
-    to:
-    - unavailable
-  conditions:
-  - condition: state
-    entity_id: input_boolean.f1_track_status_light
-    state:
-    - 'on'
-  actions:
-  - action: input_boolean.turn_off
-    metadata: {}
-    target:
-      entity_id: input_boolean.f1_track_status_light
-    data: {}
-  - action: light.turn_on
-    metadata: {}
-    target:
-      entity_id: light.tv_2
-    data:
-      brightness_pct: 66
-      transition: 1
-      color_temp_kelvin: 2288
-  mode: single
 - id: '1780177507064'
   alias: Dishwasher - Cycle finished
   description: ''
@@ -1385,8 +1341,8 @@
     below: 2
     for:
       hours: 0
-      minutes: 2
-      seconds: 0
+      minutes: 1
+      seconds: 30
     trigger: numeric_state
   conditions:
   - condition: state
@@ -1523,6 +1479,7 @@
       - annule (timer | alarme | rappel) nommé {name}
       - annule mon (timer | alarme | rappel) pour {when}
       - (Eteint | annule | stoppe) [mon] (timer | alarme | rappel)
+      view: /echo-show-bedside/alarm
 - id: '1783979473970'
   alias: View Assist - Quelle heure et date
   description: ''
@@ -1534,6 +1491,7 @@
       command_prompt_date: (Quelle est la date | quel jour on est | quel jour sommes-nous)
       command_prompt_dayofweek: ([Quel] [est] [le] jour de la semaine [sommes-nous]
         | Quel est le jour de la semaine)
+      view: /echo-show-bedside/clock
 - id: '1783979722127'
   alias: View Assist - Météo
   description: ''
@@ -1543,6 +1501,7 @@
       language: fr
       weather_entity: weather.irm
       command_prompt: (Quelle | Quelle est | Comment est) [la] météo [fait-il]
+      view: /echo-show-bedside/weather
 - id: '1784037354172'
   alias: Echo Show 5 – Idle mode
   description: ''
@@ -1778,8 +1737,11 @@
     - media_player.lg_webos_tv_qned866re
     to:
     - 'off'
-    from:
-    - 'on'
+    - unavailable
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 15
   conditions:
   - condition: sun.is_set
     options: {}
@@ -1866,3 +1828,33 @@
       notification_id: '{{ trigger.event.data.service_data.notification_id }}'
     action: persistent_notification.dismiss
   mode: queued
+- id: '1794590280287'
+  alias: Radiator thermostat low battery notification
+  description: Notify when a radiator thermostat battery reaches 10% or less.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.radiator_thermostat_w600_battery
+    below: 11
+    id: entrance
+  - trigger: numeric_state
+    entity_id: sensor.radiator_thermostat_w600_battery_3
+    below: 11
+    id: bathroom
+  - trigger: numeric_state
+    entity_id: sensor.radiator_thermostat_w600_battery_2
+    below: 11
+    id: office
+  - trigger: numeric_state
+    entity_id: sensor.radiator_thermostat_w600_battery_4
+    below: 11
+    id: bedroom
+  conditions: []
+  actions:
+  - action: notify.notify_devices
+    data:
+      title: Low battery alert
+      message: "Low battery ({{ trigger.to_state.state }}%) in {{ {\n  'entrance':
+        'Entrance',\n  'bathroom': 'Bathroom',\n  'office': 'Office',\n  'bedroom':
+        'Bedroom'\n}.get(trigger.id, trigger.id) }}. Replace the battery soon."
+  mode: parallel
+  max: 4
