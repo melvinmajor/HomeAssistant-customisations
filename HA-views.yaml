@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 11/11/2026 (DD/MM/YYYY)
+# Last updated: 16/11/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -734,7 +734,6 @@ views:
                   }
                 modules:
                   - frosted_glass
-                  - icon_border_progress
                 frosted_glass:
                   icon_background: dark
                   border: bubble
@@ -742,15 +741,6 @@ views:
                   icon_shadow: false
                   main_shadow: false
                   blur: 20
-                icon_border_progress:
-                  - button: sub-button-1
-                    source: sensor.lave_vaisselle_program_progress
-                    invert: false
-                    interpolate_colors: false
-                    condition:
-                      - condition: numeric_state
-                        entity_id: sensor.lave_vaisselle_program_progress
-                        below: 100
                 entity: input_boolean.washing_machine_running
                 visibility:
                   - condition: state
@@ -761,6 +751,7 @@ views:
                     action: none
                 name: Washing machine
                 state_content: []
+                rows: 1
             visibility:
               - condition: state
                 entity: input_boolean.washing_machine_running
@@ -2326,52 +2317,6 @@ views:
             detail_mode: more_info
       - type: grid
         cards:
-          - entities:
-              - entity: calendar.proton_family
-                accent_color: '#1e88e5'
-              - entity: calendar.proton_family_anniversary
-                accent_color: '#936d58'
-              - entity: calendar.calendar_melvin
-                accent_color: '#c2ffb3'
-                label: (Melvin)
-            days_to_show: 30
-            filter_duplicates: true
-            title: Calendar
-            title_font_size: 18px
-            title_color: var(--secondary-text-color)
-            vertical_line_width: 5px
-            first_day_of_week: monday
-            week_separator_width: 1px
-            month_separator_width: 1.5px
-            month_separator_color: var(--secondary-text-color)
-            today_indicator: mdi:star
-            today_indicator_size: 16px
-            event_background_opacity: 20
-            show_past_events: true
-            time_24h: true
-            type: custom:calendar-card-pro
-            max_events: 4
-            grid_options:
-              rows: 5
-              columns: 12
-            tap_action:
-              action: more-info
-            card_mod:
-              style:
-                .: |
-                  ha-card {
-                    background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-                    box-shadow: none;
-                    backdrop-filter: blur(12px);
-                    border-radius: 24px;
-                    padding: 12px 18px;
-                    height: 100%;
-                    overflow-y: auto;
-                  }
-            visibility:
-              - condition: state
-                entity: input_boolean.dev_mode
-                state: 'on'
           - type: custom:m3-calendar-card
             entities:
               - entity: calendar.proton_family
@@ -2394,15 +2339,28 @@ views:
             navigation_path: ''
             days_ahead: 14
             max_events: 4
-          - show_state: true
+          - show_state: false
             show_name: true
             camera_view: auto
+            fit_mode: cover
             type: picture-entity
             entity: camera.nest_cam
             camera_image: camera.nest_cam
             name: Google Nest Cam - Living room
-            image: /api/image/serve/6be493b22bba97857d5f36daff76faaa/512x512
+            image:
+              media_content_id: media-source://image_upload/6be493b22bba97857d5f36daff76faaa
+              media_content_type: image/png
+              metadata:
+                title: Camera image template.png
+                thumbnail: /api/image/serve/6be493b22bba97857d5f36daff76faaa/256x256
+                media_class: image
+                children_media_class: null
+                navigateIds:
+                  - {}
+                  - media_content_type: app
+                    media_content_id: media-source://image_upload
             aspect_ratio: '16:9'
+            show_entity_picture: true
           - type: heading
             icon: phu:irobot
             heading_style: title

@@ -1,7 +1,7 @@
 ## Home Assistant view used in combination with View Assist module
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 02/08/2026 (DD/MM/YYYY)
+# Last updated: 16/11/2026 (DD/MM/YYYY)
 
 button_card_templates:
   variable_template:
@@ -299,7 +299,7 @@ button_card_templates:
       action: call-service
       service: switch.toggle
       service_data:
-        entity_id: "[[[ try { return variables.var_mic_switch } catch { return  \"\" } ]]]"
+        entity_id: '[[[ try { return variables.var_mic_switch } catch { return  "" } ]]]'
     styles:
       grid:
         - grid-template-areas: |
@@ -365,7 +365,7 @@ button_card_templates:
         - background-size: cover
         - border-radius: 0px
         - overflow: hidden
-        - color: "[[[ return variables.var_font_color ]]]"
+        - color: '[[[ return variables.var_font_color ]]]'
         - font-family: |-
             [[[
               return `"${variables.var_assistsat_entity_font_style}", sans-serif`;
@@ -386,7 +386,7 @@ button_card_templates:
           - font-weight: 400
           - width: max-content
           - margin-left: 2%
-          - margin-top: "-4%"
+          - margin-top: -4%
         status:
           - position: absolute
           - justify-self: end
@@ -397,7 +397,7 @@ button_card_templates:
           - z-index: 1
   status_icons_content:
     custom_fields:
-      title: "[[[ return variables.var_title ]]]"
+      title: '[[[ return variables.var_title ]]]'
       status:
         card:
           type: custom:layout-card
@@ -577,7 +577,7 @@ button_card_templates:
     triggers_update: all
     styles:
       card:
-        - color: "[[[ return variables.var_font_color ]]]"
+        - color: '[[[ return variables.var_font_color ]]]'
       custom_fields:
         status:
           - position: fixed
@@ -608,7 +608,7 @@ button_card_templates:
         - aspect-ratio: 1 / 1
       icon:
         - display: grid
-        - color: "[[[ return variables.var_font_color ]]]"
+        - color: '[[[ return variables.var_font_color ]]]'
   dynamic_view_item:
     template: icon_template
     icon: |-
@@ -621,7 +621,7 @@ button_card_templates:
       action: call-service
       service: view_assist.navigate
       service_data:
-        device: "[[[ return variables.entity_id; ]]]"
+        device: '[[[ return variables.entity_id; ]]]'
         path: |-
           [[[
             const parts = variables.menu_item.split('|');
@@ -699,7 +699,7 @@ button_card_templates:
       action: call-service
       service: media_player.volume_mute
       service_data:
-        entity_id: "[[[ return variables.var_mediaplayer_device ]]]"
+        entity_id: '[[[ return variables.var_mediaplayer_device ]]]'
         is_volume_muted: false
   mic:
     type: custom:button-card
@@ -709,7 +709,7 @@ button_card_templates:
       action: call-service
       service: homeassistant.turn_off
       service_data:
-        entity_id: "[[[ return variables.var_mic_switch ]]]"
+        entity_id: '[[[ return variables.var_mic_switch ]]]'
   hold:
     type: custom:button-card
     template: icon_template
@@ -719,7 +719,7 @@ button_card_templates:
       service: view_assist.set_state
       service_data:
         mode: normal
-        entity_id: "[[[ return variables.var_assistsat_entity ]]]"
+        entity_id: '[[[ return variables.var_assistsat_entity ]]]'
   cycle:
     type: custom:button-card
     template: icon_template
@@ -729,7 +729,7 @@ button_card_templates:
       service: view_assist.set_state
       service_data:
         mode: normal
-        entity_id: "[[[ return variables.var_assistsat_entity ]]]"
+        entity_id: '[[[ return variables.var_assistsat_entity ]]]'
   dnd:
     type: custom:button-card
     template: icon_template
@@ -739,7 +739,7 @@ button_card_templates:
       service: view_assist.set_state
       service_data:
         do_not_disturb: false
-        entity_id: "[[[ return variables.var_assistsat_entity ]]]"
+        entity_id: '[[[ return variables.var_assistsat_entity ]]]'
   weather:
     type: custom:button-card
     template: icon_template
@@ -748,8 +748,8 @@ button_card_templates:
       action: call-service
       service: view_assist.navigate
       service_data:
-        device: "[[[ return variables.var_assistsat_entity ]]]"
-        path: "[[[ return `${variables.var_dashboard}/weather` ]]]"
+        device: '[[[ return variables.var_assistsat_entity ]]]'
+        path: '[[[ return `${variables.var_dashboard}/weather` ]]]'
   home:
     type: custom:button-card
     template: icon_template
@@ -758,7 +758,7 @@ button_card_templates:
       action: call-service
       service: view_assist.navigate
       service_data:
-        device: "[[[ return variables.var_assistsat_entity ]]]"
+        device: '[[[ return variables.var_assistsat_entity ]]]'
         path: home
   menu:
     type: custom:button-card
@@ -768,7 +768,7 @@ button_card_templates:
       action: call-service
       service: view_assist.toggle_menu
       service_data:
-        entity_id: "[[[ return variables.var_assistsat_entity ]]]"
+        entity_id: '[[[ return variables.var_assistsat_entity ]]]'
         show: >-
           [[[ return
           !states[variables.var_assistsat_entity].attributes.menu_active ]]]
@@ -776,7 +776,7 @@ button_card_templates:
       action: call-service
       service: view_assist.set_state
       service_data:
-        entity_id: "[[[ return variables.var_assistsat_entity ]]]"
+        entity_id: '[[[ return variables.var_assistsat_entity ]]]'
         mode: hold
   camera:
     type: custom:button-card
@@ -786,8 +786,8 @@ button_card_templates:
       action: call-service
       service: view_assist.navigate
       service_data:
-        device: "[[[ return variables.var_assistsat_entity ]]]"
-        path: "[[[ return `${variables.var_dashboard}/camera` ]]]"
+        device: '[[[ return variables.var_assistsat_entity ]]]'
+        path: '[[[ return `${variables.var_dashboard}/camera` ]]]'
   music:
     type: custom:button-card
     template: icon_template
@@ -796,8 +796,8 @@ button_card_templates:
       action: call-service
       service: view_assist.navigate
       service_data:
-        device: "[[[ return variables.var_assistsat_entity ]]]"
-        path: "[[[ return `${variables.var_dashboard}/music` ]]]"
+        device: '[[[ return variables.var_assistsat_entity ]]]'
+        path: '[[[ return `${variables.var_dashboard}/music` ]]]'
   wake:
     type: custom:button-card
     template: icon_template
@@ -806,7 +806,7 @@ button_card_templates:
       action: call-service
       service: button.press
       service_data:
-        entity_id: "[[[ return variables.var_wake_switch ]]]"
+        entity_id: '[[[ return variables.var_wake_switch ]]]'
 views:
   - type: panel
     title: Clock
@@ -877,7 +877,7 @@ views:
                     - font-size: 42vh
                     - font-weight: 500
                     - line-height: 0.95
-                    - color: "[[[ return variables.var_font_color ]]]"
+                    - color: '[[[ return variables.var_font_color ]]]'
                     - white-space: nowrap
                   date:
                     - position: absolute
@@ -885,7 +885,7 @@ views:
                     - left: 10%
                     - font-size: 8vh
                     - font-weight: 300
-                    - color: "[[[ return variables.var_font_color ]]]"
+                    - color: '[[[ return variables.var_font_color ]]]'
                     - white-space: nowrap
                   weather:
                     - position: absolute
@@ -894,8 +894,8 @@ views:
                     - width: max-content
                     - white-space: nowrap
               custom_fields:
-                clock: "[[[ return variables.var_current_time ]]]"
-                date: "[[[ return variables.var_date_long ]]]"
+                clock: '[[[ return variables.var_current_time ]]]'
+                date: '[[[ return variables.var_date_long ]]]'
                 weather:
                   card:
                     type: custom:button-card
@@ -930,7 +930,7 @@ views:
                       ]]]
                     styles:
                       card:
-                        - background-color: "[[[ return variables.var_chip_bg ]]]"
+                        - background-color: '[[[ return variables.var_chip_bg ]]]'
                         - border: 1px solid "[[[ return variables.var_chip_border ]]]"
                         - border-radius: 3.333vh
                         - padding: 3.333vh
@@ -946,11 +946,11 @@ views:
                       icon:
                         - width: 6.667vh
                         - height: 6.667vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                       name:
                         - font-size: 6vh
                         - font-weight: 400
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                         - justify-self: start
                         - white-space: nowrap
                         - overflow: hidden
@@ -979,7 +979,7 @@ views:
                   - padding: 6.25vh
                   - opacity: 0.6
                   - text-align: left
-                  - color: "[[[ return variables.var_font_color ]]]"
+                  - color: '[[[ return variables.var_font_color ]]]'
                 custom_fields:
                   livingroom:
                     - display: grid
@@ -1068,7 +1068,7 @@ views:
                   - row-gap: 6vh
                   - align-content: space-between
                 card:
-                  - background: "[[[ return variables.var_panel_bg ]]]"
+                  - background: '[[[ return variables.var_panel_bg ]]]'
                   - border-radius: 5vh
                   - width: 12.917vw
                   - height: 90vh
@@ -1104,7 +1104,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 sleep:
                   card:
                     type: custom:button-card
@@ -1120,7 +1120,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 calendar:
                   card:
                     type: custom:button-card
@@ -1135,7 +1135,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 climate:
                   card:
                     type: custom:button-card
@@ -1150,7 +1150,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
   - type: panel
     title: Alarm
     path: alarm
@@ -1181,7 +1181,7 @@ views:
                   return `center / cover no-repeat url(${variables.var_background_image})`;
                 ]]]
             - background-size: cover
-            - background-color: "#24292c"
+            - background-color: '#24292c'
           custom_fields:
             title:
               - padding: 10px 0
@@ -1205,7 +1205,7 @@ views:
               - display: grid
         custom_fields:
           title: Timers & Alarms
-          shader: ""
+          shader: ''
           timers:
             card:
               type: custom:button-card
@@ -1224,7 +1224,7 @@ views:
                   - overflow: hidden
               custom_fields:
                 timers:
-                  card: "[[[ return viewassist.helpers.timerCards() ]]]"
+                  card: '[[[ return viewassist.helpers.timerCards() ]]]'
           actions:
             card:
               type: custom:button-card
@@ -1264,7 +1264,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 sleep:
                   card:
                     type: custom:button-card
@@ -1280,7 +1280,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 calendar:
                   card:
                     type: custom:button-card
@@ -1295,7 +1295,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 climate:
                   card:
                     type: custom:button-card
@@ -1310,7 +1310,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
   - type: panel
     title: Calendar
     path: calendar
@@ -1363,46 +1363,52 @@ views:
               - height: 100%
               - display: grid
         custom_fields:
-          title: ""
+          title: ''
           message:
             card:
-              type: custom:calendar-card-pro
-              title: Calendar
-              title_font_size: 26px
-              title_color: "#ffffff"
               entities:
                 - entity: calendar.proton_family
-                  accent_color: "#1e88e5"
+                  accent_color: '#1e88e5'
                 - entity: calendar.proton_family_anniversary
-                  accent_color: "#936d58"
+                  accent_color: '#936d58'
                 - entity: calendar.calendar_melvin
-                  accent_color: "#c2ffb3"
+                  accent_color: '#c2ffb3'
                   label: (Melvin)
-              days_to_show: 14
-              max_events: 4
-              event_background_opacity: 20
+              days_to_show: 30
+              filter_duplicates: true
+              title: Calendar
+              title_font_size: 18px
+              title_color: var(--secondary-text-color)
               vertical_line_width: 5px
-              day_spacing: 10px
-              event_spacing: 4px
-              today_indicator: mdi:star
-              today_indicator_size: 22px
-              weekday_font_size: 20px
-              day_font_size: 32px
-              month_font_size: 18px
-              event_font_size: 20px
-              time_font_size: 18px
-              time_icon_size: 18px
-              location_font_size: 18px
-              location_icon_size: 18px
+              first_day_of_week: monday
               week_separator_width: 1px
-              week_separator_color: "#03a9f450"
               month_separator_width: 1.5px
               month_separator_color: var(--secondary-text-color)
+              today_indicator: mdi:star
+              today_indicator_size: 16px
+              time_24h: true
+              allow_event_edit: false
+              allow_event_delete: false
+              type: custom:calendar-card-pro
+              max_events: 4
+              grid_options:
+                rows: 5
+                columns: 12
+              tap_action:
+                action: more-info
+              event_tap_action:
+                action: details
+              list:
+                event_background_opacity: 20
+                show_past_events: true
+                show_empty_today: true
+              toolbar:
+                show: true
               card_mod:
                 style:
                   .: |
                     ha-card {
-                      background: rgba(0,0,0,0.35) !important;
+                      background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
                       box-shadow: none;
                       backdrop-filter: blur(12px);
                       border-radius: 24px;
@@ -1426,7 +1432,7 @@ views:
                   - row-gap: 6vh
                   - align-content: space-between
                 card:
-                  - background: "[[[ return variables.var_panel_bg ]]]"
+                  - background: '[[[ return variables.var_panel_bg ]]]'
                   - border-radius: 5vh
                   - width: 12.917vw
                   - height: 90vh
@@ -1449,7 +1455,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 sleep:
                   card:
                     type: custom:button-card
@@ -1465,7 +1471,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 calendar:
                   card:
                     type: custom:button-card
@@ -1480,7 +1486,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 climate:
                   card:
                     type: custom:button-card
@@ -1495,7 +1501,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
   - type: panel
     title: Weather
     path: weather
@@ -1544,7 +1550,7 @@ views:
               - text-wrap: wrap
               - justify-content: center
               - align-self: center
-              - padding: "-10%"
+              - padding: -10%
               - padding-right: 23vw
             actions:
               - grid-area: message
@@ -1554,12 +1560,12 @@ views:
               - height: 100%
               - display: grid
         custom_fields:
-          title: ""
+          title: ''
           message:
             card:
               type: weather-forecast
-              entity: "[[[ return variables.var_weather_entity ]]]"
-              forecast_type: "[[[ return variables.var_forecast_type ]]]"
+              entity: '[[[ return variables.var_weather_entity ]]]'
+              forecast_type: '[[[ return variables.var_forecast_type ]]]'
               card_mod:
                 style:
                   .: |
@@ -1635,7 +1641,7 @@ views:
                   - row-gap: 6vh
                   - align-content: space-between
                 card:
-                  - background: "[[[ return variables.var_panel_bg ]]]"
+                  - background: '[[[ return variables.var_panel_bg ]]]'
                   - border-radius: 5vh
                   - width: 12.917vw
                   - height: 90vh
@@ -1671,7 +1677,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 sleep:
                   card:
                     type: custom:button-card
@@ -1687,7 +1693,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 calendar:
                   card:
                     type: custom:button-card
@@ -1702,7 +1708,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
                 climate:
                   card:
                     type: custom:button-card
@@ -1717,7 +1723,7 @@ views:
                         - border-width: 0px
                       icon:
                         - width: 10vh
-                        - color: "[[[ return variables.var_font_color ]]]"
+                        - color: '[[[ return variables.var_font_color ]]]'
   - type: panel
     title: Intent
     path: intent
@@ -1730,7 +1736,7 @@ views:
           - body_template
         styles:
           card:
-            - background-color: "#000000"
+            - background-color: '#000000'
             - border-width: 0px
             - border-radius: 0px
           custom_fields:
@@ -1740,7 +1746,7 @@ views:
               - align-self: middle
               - justify-self: center
         custom_fields:
-          title: ""
+          title: ''
           message:
             card:
               type: custom:layout-card
@@ -1772,7 +1778,7 @@ views:
             - background-color: black;
           custom_fields:
             message:
-              - font-size: "[[[ return variables.var_font_size ]]]"
+              - font-size: '[[[ return variables.var_font_size ]]]'
               - align-self: center
               - justify-self: center
               - width: 100%
@@ -1781,14 +1787,14 @@ views:
               - justify-content: center
               - text-align: start
         custom_fields:
-          title: "[[[ return variables.var_current_time ]]]"
+          title: '[[[ return variables.var_current_time ]]]'
           message:
             card:
               type: custom:mod-card
               card:
                 type: media-control
                 name: " "
-                entity: "[[[ return variables.var_musicplayer_device ]]]"
+                entity: '[[[ return variables.var_musicplayer_device ]]]'
               style: |
                 ha-card {
                   width: 100vw !important;
@@ -1815,12 +1821,12 @@ views:
           - body_template
         styles:
           card:
-            - background-color: "#00000"
+            - background-color: '#00000'
             - border-width: 0px
             - border-radius: 0px
           custom_fields:
             message:
-              - font-size: "[[[ return variables.var_font_size ]]]"
+              - font-size: '[[[ return variables.var_font_size ]]]'
               - align-self: center
               - justify-self: center
               - height: 100%
@@ -1832,5 +1838,5 @@ views:
           message:
             card:
               type: iframe
-              url: "[[[ return variables.var_url ]]]"
+              url: '[[[ return variables.var_url ]]]'
               aspect_ratio: 50%
