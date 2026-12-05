@@ -1,7 +1,7 @@
 ## Home Assistant automations.yaml configuration file.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 13/11/2026 (DD/MM/YYYY)
+# Last updated: 05/12/2026 (DD/MM/YYYY)
 
 - id: '1726612228090'
   alias: Entrance light motion at night
@@ -1186,7 +1186,7 @@
           entity_id:
           - climate.radiator_thermostat_w600_4
         data:
-          temperature: 20
+          temperature: 20.5
         action: climate.set_temperature
       - target:
           entity_id:
@@ -1829,13 +1829,18 @@
     action: persistent_notification.dismiss
   mode: queued
 - id: '1794590280287'
-  alias: Radiator thermostat low battery notification
-  description: Notify when a radiator thermostat battery reaches 10% or less.
+  alias: Matter devices low battery notification
+  description: Notify when a Matter capable device battery reaches 10% or less.
   triggers:
   - trigger: numeric_state
     entity_id: sensor.radiator_thermostat_w600_battery
     below: 11
     id: entrance
+  - trigger: numeric_state
+    entity_id:
+    - sensor.myggbett_door_window_sensor_battery
+    below: 11
+    id: entranceDoor
   - trigger: numeric_state
     entity_id: sensor.radiator_thermostat_w600_battery_3
     below: 11
@@ -1853,8 +1858,58 @@
   - action: notify.notify_devices
     data:
       title: Low battery alert
-      message: "Low battery ({{ trigger.to_state.state }}%) in {{ {\n  'entrance':
-        'Entrance',\n  'bathroom': 'Bathroom',\n  'office': 'Office',\n  'bedroom':
-        'Bedroom'\n}.get(trigger.id, trigger.id) }}. Replace the battery soon."
+      message: "Low battery ({{ trigger.to_state.state }}%) for {{ {\n  'entrance':
+        'entrance thermostat',\n  'entranceDoor': 'door entrance',\n  'bathroom':
+        'bathroom thermostat',\n  'office': 'office thermostat',\n  'bedroom': 'bedroom
+        thermostat'\n}.get(trigger.id, trigger.id) }}. Replace the battery soon."
   mode: parallel
   max: 4
+- id: '1796482483477'
+  alias: Dishwasher - Consumables low
+  description: Notify when dishwasher rinse aid or salt is nearly empty.
+  triggers:
+  - trigger: state
+    entity_id: sensor.lave_vaisselle_rinse_aid_nearly_empty
+    from: 'Off'
+    to: Present
+    id: rinse_aid
+  - trigger: state
+    entity_id: sensor.lave_vaisselle_salt_nearly_empty
+    from: 'Off'
+    to: Present
+    id: salt
+  conditions: []
+  actions:
+  - variables:
+      consumable: '{{ ''liquide de rinçage'' if trigger.id == ''rinse_aid'' else ''sel
+        régénérant'' }}'
+  - action: notify.notify_devices
+    data:
+      title: "\U0001F37D️ Lave-vaisselle"
+      message: Pense à remplir le {{ consumable }}.
+      data:
+        tag: dishwasher_consumables
+        notification_icon: mdi:dishwasher
+  - if:
+    - condition: state
+      entity_id: input_boolean.home
+      state: 'on'
+    then:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.google_nest_audio
+      data:
+        media:
+          media_content_id: media-source://media_source/local/homepod_notification.mp3
+          media_content_type: audio/mpeg
+          metadata: {}
+    - delay: 00:00:02
+    - action: tts.speak
+      data:
+        media_player_entity_id: media_player.google_nest_audio
+        message: Attention, le lave-vaisselle manque de {{ consumable }}.
+      target:
+        entity_id: tts.piper
+    alias: If Home then play audio announcement
+  mode: queued
+  max: 5

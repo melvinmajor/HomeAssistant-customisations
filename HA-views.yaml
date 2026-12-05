@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 16/11/2026 (DD/MM/YYYY)
+# Last updated: 05/12/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -40,7 +40,7 @@ decluttering_templates:
               path: /config/updates
             - name: Automations
               icon: mdi:robot
-              path: /dashboard-automations
+              path: /config/automation/dashboard?sort=name&group=category
             - name: Maintenance
               icon: mdi:home-battery
               path: /custom-maintenance
@@ -53,8 +53,8 @@ decluttering_templates:
                 target: {}
               name: Restart HA
               icon: mdi:power
-          badge: {}
-      label_visibility: active_only
+      card_version: 2.14.0
+      label_visibility: never
       size: 1
       icon_visibility: always
       item_background: false
@@ -62,12 +62,12 @@ decluttering_templates:
       container_style: glass
       haptics: false
       auto_hide_on_scroll: false
-      page_transition: none
+      page_transition: up
       page_transition_ms: 180
       submenu_trigger: tap
       position: bottom
       breakpoint: 768
-      icon_size: 24
+      icon_size: 32
       marker_motion: slide
       pill_size: 1
       label_size: 14
@@ -76,6 +76,12 @@ decluttering_templates:
       blur: 20
       radius: 31
       max_width: fit
+      detail_mode: sheet
+      swipe_navigation: false
+      swipe_direction: follow
+      bar_scroll: true
+      submenu_style: grid
+      submenu_columns: 3
   home_temperature_graph:
     card:
       type: custom:m3-multi-graph-card
@@ -711,51 +717,25 @@ views:
               - condition: state
                 entity: switch.lave_vaisselle_power
                 state_not: 'off'
-          - type: vertical-stack
-            cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: state
-                card_layout: normal
-                sub_button:
-                  main:
-                    - entity: sensor.laundry_room_grillplats_plug_washing_machine_status
-                      icon: mdi:timelapse
-                      visibility: []
-                      show_background: false
-                      show_name: false
-                      name: Washing Machine Status
-                      state_content: state
-                  bottom: []
-                styles: |-
-                  .bubble-button-card-container {
-                    background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
-                    backdrop-filter: blur(12px);
-                  }
-                modules:
-                  - frosted_glass
-                frosted_glass:
-                  icon_background: dark
-                  border: bubble
-                  opacity: 0.6
-                  icon_shadow: false
-                  main_shadow: false
-                  blur: 20
-                entity: input_boolean.washing_machine_running
-                visibility:
-                  - condition: state
-                    entity: input_boolean.washing_machine_running
-                    state: 'on'
-                button_action:
-                  hold_action:
-                    action: none
+          - type: custom:m3-status-card
+            layout: row
+            items:
+              - entity: sensor.laundry_room_grillplats_plug_washing_machine_status
                 name: Washing machine
-                state_content: []
-                rows: 1
+                icon: mdi:washing-machine
+                trend: false
+                trend_hours: 720
+                trend_inverted: false
+            glass_background: true
+            accent_color: primary
+            card_version: 2.12.0
+            detail_mode: sheet
             visibility:
               - condition: state
                 entity: input_boolean.washing_machine_running
                 state: 'on'
+            hero_style: inline
+            value_size: auto
       - type: grid
         cards:
           - type: custom:decluttering-card
@@ -2300,7 +2280,7 @@ views:
           - type: custom:m3-weather-card
             entity: weather.irm
             glass_background: true
-            card_version: 2.7.1
+            card_version: 2.14.0
             show_days_toggle: true
             chips:
               - uv_index
@@ -2315,6 +2295,7 @@ views:
             show_hourly_temperatures: true
             show_temp_axis: false
             detail_mode: more_info
+            condition_colors: true
       - type: grid
         cards:
           - type: custom:m3-calendar-card
@@ -2330,7 +2311,7 @@ views:
                 color: '#c2ffb3'
             view: agenda
             glass_background: true
-            card_version: 2.2.0
+            card_version: 2.14.0
             show_view_switch: true
             hide_past_today: false
             show_adjacent_days: true
@@ -2338,29 +2319,24 @@ views:
             tap_action: detail
             navigation_path: ''
             days_ahead: 14
+            name: ''
+            icon: ''
+            show_calendar_name: false
+            font_scale: 1
             max_events: 4
-          - show_state: false
-            show_name: true
-            camera_view: auto
-            fit_mode: cover
-            type: picture-entity
-            entity: camera.nest_cam
-            camera_image: camera.nest_cam
-            name: Google Nest Cam - Living room
-            image:
-              media_content_id: media-source://image_upload/6be493b22bba97857d5f36daff76faaa
-              media_content_type: image/png
-              metadata:
-                title: Camera image template.png
-                thumbnail: /api/image/serve/6be493b22bba97857d5f36daff76faaa/256x256
-                media_class: image
-                children_media_class: null
-                navigateIds:
-                  - {}
-                  - media_content_type: app
-                    media_content_id: media-source://image_upload
-            aspect_ratio: '16:9'
-            show_entity_picture: true
+          - type: custom:m3-camera-card
+            cameras:
+              - camera: camera.nest_cam
+                name: Google Nest Cam - Living room
+                motion: event.nest_cam_motion
+            glass_background: true
+            card_version: 2.12.0
+            ring_overlay: card
+            ring_timeout: 60
+            auto_live_on_motion: true
+            live_idle_timeout: 60
+            snapshot_refresh: 30
+            detail_mode: sheet
           - type: heading
             icon: phu:irobot
             heading_style: title
@@ -2428,52 +2404,50 @@ views:
     type: sections
     cards: []
     icon: mdi:fridge
-    badges:
-      - type: entity
-        show_name: true
-        show_state: true
-        show_icon: true
-        entity: sensor.lave_vaisselle_remaining_program_time
-        name: Dishwasher - ends
-        visibility:
-          - condition: state
-            entity: switch.lave_vaisselle_power
-            state_not: 'off'
-      - type: entity
-        show_name: true
-        show_state: true
-        show_icon: true
-        entity: sensor.lave_vaisselle_program_progress
-        name: Dishwasher - Progress
-        visibility:
-          - condition: state
-            entity: switch.lave_vaisselle_power
-            state_not: 'off'
+    badges: []
     sections:
       - type: grid
         cards:
-          - show_name: true
-            show_icon: false
-            show_state: true
-            type: glance
+          - type: custom:m3-waste-card
+            mode: info
+            auto_discover: false
+            layout: full
             entities:
-              - name: Current state
-                entity: sensor.lave_vaisselle_operation_state
-              - name: Remote control
-                entity: binary_sensor.lave_vaisselle_remote_control
-              - name: Remote start
-                entity: binary_sensor.lave_vaisselle_remote_start
-          - show_name: true
-            show_icon: true
-            show_state: true
-            type: glance
-            entities:
-              - name: Salt empty
-                entity: sensor.lave_vaisselle_salt_nearly_empty
-                icon: phu:dishwasher-salt
-              - entity: sensor.lave_vaisselle_rinse_aid_nearly_empty
-                name: Rinse aid dispenser empty
-                icon: phu:dishwasher-rinse-aid
+              - entity: sensor.residual_household_waste
+                name: Residual waste
+                icon: phu:garbage-residual
+                color: '#797979'
+              - entity: sensor.pmd
+                name: PMD
+                icon: phu:garbage-plastic
+                color: '#6ac3f8'
+              - entity: sensor.paper_cardboard
+                name: Paper/Cardboard
+                icon: phu:garbage-cardboard
+                color: '#fcc922'
+            glass_background: true
+            card_version: 2.12.0
+            hero_primary: weekday
+            hero_icon: first
+            show_timeline: true
+            timeline_days: 7
+            max_visible: 0
+            detail_mode: sheet
+            radius: 28
+            show_entity_picture: false
+      - type: grid
+        cards:
+          - type: tile
+            grid_options:
+              rows: 3
+              columns: 6
+            entity: input_datetime.cat_fountain_filter
+            hide_state: false
+            vertical: true
+            features:
+              - type: date-set
+            features_position: bottom
+            time_format: date
           - type: custom:bubble-card
             card_type: button
             button_type: state
@@ -2488,7 +2462,6 @@ views:
             card_layout: large-sub-buttons-grid
             icon: mdi:dishwasher
             name: Dishwasher
-            show_state: false
             button_action:
               tap_action:
                 action: none
@@ -2522,31 +2495,39 @@ views:
                     action: toggle
               bottom: []
             grid_options:
-              columns: 12
+              columns: 6
+              rows: 3
             room-card-plus:
               card_radius: 32
               ts_pad_top: 20
-              sub_buttons_per_column: 2
+              sub_buttons_per_column: 3
               main_icon_bg_color: '#abacae'
               icon_width: 70
               icon_height: 60
               icon_size: 42
             rows: 1.844
-          - type: tile
-            grid_options:
-              rows: 1
-              columns: 12
-            entity: input_datetime.cat_fountain_filter
-            vertical: false
-            features:
-              - type: date-set
-            features_position: inline
-            time_format: date
+            state_content: []
+          - type: custom:m3-progress-card
+            entity: sensor.lave_vaisselle_operation_state
+            glass_background: true
+            accent_color: primary
+            card_version: 2.12.0
+            percentage_entity: sensor.lave_vaisselle_program_progress
+            remaining_entity: sensor.lave_vaisselle_remaining_program_time
+            name: Dishwasher
+            icon: mdi:dishwasher
+            animation: auto
+            wave_style: flat
+            hide_when_ready: true
+            visibility:
+              - condition: state
+                entity: switch.lave_vaisselle_power
+                state_not: 'off'
         column_span: 1
       - type: grid
         cards:
           - type: heading
-            heading: Dishwasher programs
+            heading: Dishwasher details
             heading_style: title
           - type: entities
             entities:
@@ -2574,6 +2555,33 @@ views:
             state_color: true
             view_layout:
               position: sidebar
+          - type: custom:m3-status-card
+            layout: grid
+            items:
+              - entity: sensor.lave_vaisselle_operation_state
+                name: Current state
+                icon: mdi:dishwasher
+              - entity: binary_sensor.lave_vaisselle_remote_control
+                name: Remote control
+                preset: on_off
+              - entity: binary_sensor.lave_vaisselle_remote_start
+                name: Remote start
+                preset: on_off
+              - entity: sensor.lave_vaisselle_salt_nearly_empty
+                name: Salt empty
+                icon: phu:dishwasher-salt
+                preset: ok_problem
+              - entity: sensor.lave_vaisselle_rinse_aid_nearly_empty
+                name: Rinse aid dispenser empty
+                icon: phu:dishwasher-rinse-aid
+                preset: ok_problem
+            glass_background: true
+            accent_color: primary
+            card_version: 2.12.0
+            detail_mode: sheet
+            hero_style: inline
+            value_size: auto
+            columns: 3
       - type: grid
         cards:
           - type: custom:decluttering-card
@@ -2582,7 +2590,6 @@ views:
       layout: center
       badges_position: bottom
       badges_wrap: scroll
-    max_columns: 2
     background:
       opacity: 50
       alignment: center
@@ -2603,6 +2610,7 @@ views:
               media_content_id: media-source://media_source
             - media_content_type: ''
               media_content_id: media-source://media_source/local/backgrounds
+    max_columns: 3
   - title: Volvo EX30
     path: vehicle
     icon: phu:volvo
@@ -3369,15 +3377,16 @@ views:
           - type: custom:m3-router-card
             auto_discover: false
             entity: binary_sensor.rax120jarvis_gateway_etat_du_reseau_etendu_wan
-            card_version: 2.7.1
+            card_version: 2.10.0
             name: Nighthawk router
             download_entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement
             show_throughput: true
             show_sparkline: true
             peak_chip: true
             spark_points: 40
-            spark_history_minutes: 60
+            spark_history_minutes: 720
             upload_entity: sensor.rax120jarvis_gateway_vitesse_de_telechargement_montant
+            detail_mode: sheet
       - type: grid
         cards:
           - type: heading
@@ -3387,38 +3396,38 @@ views:
           - type: custom:bubble-card
             card_type: button
             button_type: state
-            entity: sensor.hp_officejet_pro_8020_series
+            entity: sensor.office_hp_officejet_pro_8020_series_status
             card_layout: large-sub-buttons-grid
             sub_button:
               main:
-                - entity: sensor.hp_officejet_pro_8020_series_black_cartridge
+                - entity: sensor.office_hp_officejet_pro_8020_series_black_level
                   icon: mdi:water
                   show_background: true
                   show_name: true
                   name: Black
-                  show_state: true
                   state_background: false
-                - entity: sensor.hp_officejet_pro_8020_series_cyan_cartridge
+                  state_content: state
+                - entity: sensor.office_hp_officejet_pro_8020_series_cyan_level
                   icon: mdi:water
                   show_background: true
                   show_name: true
                   name: Cyan
-                  show_state: true
                   state_background: false
-                - entity: sensor.hp_officejet_pro_8020_series_magenta_cartridge
+                  state_content: state
+                - entity: sensor.office_hp_officejet_pro_8020_series_magenta_level
                   icon: mdi:water
                   show_background: true
                   show_name: true
                   name: Magenta
-                  show_state: true
                   state_background: false
-                - entity: sensor.hp_officejet_pro_8020_series_yellow_cartridge
+                  state_content: state
+                - entity: sensor.office_hp_officejet_pro_8020_series_yellow_level
                   icon: mdi:water
                   show_background: true
                   show_name: true
                   name: Yellow
-                  show_state: true
                   state_background: false
+                  state_content: state
               bottom: []
             name: HP OfficeJet Pro 8022e
             show_icon: true
@@ -3458,13 +3467,8 @@ views:
               .bubble-button-card-container {
                 background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.15) !important;
               }
-            show_last_updated: false
-            show_last_changed: false
             rows: 3.406
             scrolling_effect: false
-            show_attribute: false
-            attribute: state_reason
-            show_state: false
             room-card-plus:
               sub_buttons_per_column: 4
               card_radius: 32
@@ -3476,6 +3480,7 @@ views:
             grid_options:
               columns: 8
               rows: 3.406
+            state_content: state
           - type: markdown
             content: >-
               **Color:**

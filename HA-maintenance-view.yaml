@@ -1,7 +1,7 @@
 ## Home Assistant view used as a secondary page used for maintenance purpose.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 09/10/2026 (DD/MM/YYYY)
+# Last updated: 05/12/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -12,7 +12,7 @@ decluttering_templates:
     card:
       type: custom:m3-nav-card
       style: floating
-      label_position: below
+      label_position: right
       items:
         - name: Shortcuts
           icon: mdi:lifebuoy
@@ -40,7 +40,7 @@ decluttering_templates:
               path: /config/updates
             - name: Automations
               icon: mdi:robot
-              path: /dashboard-automations
+              path: /config/automation/dashboard?sort=name&group=category
             - name: Maintenance
               icon: mdi:home-battery
               path: /custom-maintenance
@@ -53,8 +53,8 @@ decluttering_templates:
                 target: {}
               name: Restart HA
               icon: mdi:power
-          badge: {}
-      label_visibility: always
+      card_version: 2.14.0
+      label_visibility: never
       size: 1
       icon_visibility: always
       item_background: false
@@ -62,12 +62,12 @@ decluttering_templates:
       container_style: glass
       haptics: false
       auto_hide_on_scroll: false
-      page_transition: none
+      page_transition: up
       page_transition_ms: 180
       submenu_trigger: tap
       position: bottom
       breakpoint: 768
-      icon_size: 24
+      icon_size: 32
       marker_motion: slide
       pill_size: 1
       label_size: 14
@@ -76,6 +76,12 @@ decluttering_templates:
       blur: 20
       radius: 31
       max_width: fit
+      detail_mode: sheet
+      swipe_navigation: false
+      swipe_direction: follow
+      bar_scroll: true
+      submenu_style: grid
+      submenu_columns: 3
 views:
   - type: sections
     sections:
@@ -108,7 +114,7 @@ views:
           - type: custom:m3-battery-card
             auto_discover: false
             glass_background: true
-            max_visible: 3
+            max_visible: 4
             include_area: []
             include_label: []
             exclude_entities: []
@@ -122,14 +128,17 @@ views:
               - entity: sensor.myggspray_wrlss_mtn_sensor_battery
                 name: Bathroom
                 icon: phu:outdoor-motion
+              - entity: sensor.myggbett_door_window_sensor_battery
+                name: Entrance door
+                icon: phu:window-sensor
             thresholds:
               critical: 10
               low: 20
               medium: 30
-            card_version: 2.2.0
-            name: Motion sensors (using 2x AAA)
+            card_version: 2.14.0
+            name: Sensors using AAA batteries
             show_healthy_toggle: true
-            icon: mdi:motion-sensor
+            icon: ''
       - type: grid
         cards:
           - type: custom:m3-battery-card
@@ -180,7 +189,7 @@ views:
                 icon: ''
                 secondary_info: last_updated
               - entity: sensor.millenium_status_message
-                name: ' '
+                name: " "
                 icon: mdi:message
               - entity: sensor.millenium_battery
                 name: Battery level
@@ -345,8 +354,7 @@ views:
       repeat: no-repeat
       attachment: fixed
       image:
-        media_content_id: >-
-          media-source://media_source/local/backgrounds/Black-Minimalist-Wallpaper-by-kensey-_WallpaperCave_.png
+        media_content_id: media-source://media_source/local/backgrounds/Black-Minimalist-Wallpaper-by-kensey-_WallpaperCave_.png
         media_content_type: image/png
         metadata:
           title: Black-Minimalist-Wallpaper-by-kensey-_WallpaperCave_.png
