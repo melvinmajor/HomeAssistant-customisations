@@ -1,7 +1,7 @@
 ## Home Assistant automations.yaml configuration file.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 05/12/2026 (DD/MM/YYYY)
+# Last updated: 06/12/2026 (DD/MM/YYYY)
 
 - id: '1726612228090'
   alias: Entrance light motion at night
@@ -1599,7 +1599,7 @@
   - choose:
     - conditions:
       - condition: template
-        value_template: '{{ (as_timestamp(now()) - as_timestamp(states(''sensor.view_assist_last_interaction'')))
+        value_template: '{{ (as_timestamp(now()) - as_timestamp(states(''event.vaca_dfc186925_gesture'')))
           < 900 }}
 
           '
@@ -1626,7 +1626,7 @@
       alias: Recent interaction
     - conditions:
       - condition: template
-        value_template: '{{ (as_timestamp(now()) - as_timestamp(states(''sensor.view_assist_last_interaction'')))
+        value_template: '{{ (as_timestamp(now()) - as_timestamp(states(''event.vaca_dfc186925_gesture'')))
           >= 900 }}
 
           '
@@ -1869,14 +1869,20 @@
   description: Notify when dishwasher rinse aid or salt is nearly empty.
   triggers:
   - trigger: state
-    entity_id: sensor.lave_vaisselle_rinse_aid_nearly_empty
-    from: 'Off'
-    to: Present
+    entity_id:
+    - sensor.lave_vaisselle_rinse_aid_nearly_empty
+    from:
+    - 'off'
+    to:
+    - present
     id: rinse_aid
   - trigger: state
-    entity_id: sensor.lave_vaisselle_salt_nearly_empty
-    from: 'Off'
-    to: Present
+    entity_id:
+    - sensor.lave_vaisselle_salt_nearly_empty
+    from:
+    - 'off'
+    to:
+    - present
     id: salt
   conditions: []
   actions:

@@ -15,7 +15,7 @@ A Sonoff Dongle Plus MG24 antenna is plugged to cover Matter over Thread, Zigbee
 
 **Current HACS and Home Assistant modules installed:**
 
-| Module name                     | Active | HA Add-on | HACS Plugin |
+| Module name                     | Active | HA Add-on | Marketplace |
 | :-----------------------------: | :----: | :-------: | :---------: |
 | AirCast                         | Yes    | x         |             |
 | AppDaemon                       | Yes    | x         |             |
@@ -46,15 +46,14 @@ A Sonoff Dongle Plus MG24 antenna is plugged to cover Matter over Thread, Zigbee
 | Decluttering Card               | Yes    |           | x           |
 | Default Dashboard               | Yes    |           | x           |
 | fold-entity-row                 | Yes    |           | x           |
-| HACS                            | Yes    |           | x           |
 | Home Assistant Swipe Navigation | Yes    |           | x           |
+| Home Maintenance                | Yes    |           | x           |
 | kiosk-mode                      | Yes    |           | x           |
 | layout-card                     | Yes    |           | x           |
 | M3 Cards                        | Yes    |           | x           |
 | Material Home Component         | Yes    |           | x           |
 | Material You Theme              | Yes    |           | x           |
 | Material You Utilities          | Yes    |           | x           |
-| mini-graph-card                 | Yes    |           | x           |
 | Modern Circular Gauge           | Yes    |           | x           |
 | Mushroom                        | Yes    |           | x           |
 | Navbard card                    | Yes    |           | x           |
@@ -62,6 +61,7 @@ A Sonoff Dongle Plus MG24 antenna is plugged to cover Matter over Thread, Zigbee
 | pyscript                        | Yes    |           | x           |
 | RecycleApp                      | Yes    |           | x           |
 | Roomba v4                       | Yes    |           | x           |
+| Spook                           | Yes    |           | x           |
 | UI Lovelace Minimalist          | Yes    |           | x           |
 | View Assist                     | Yes    |           | x           |
 | View Assist Companion App       | Yes    |           | x           |

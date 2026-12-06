@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 05/12/2026 (DD/MM/YYYY)
+# Last updated: 06/12/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -613,18 +613,18 @@ views:
                 sub_button:
                   main:
                     - name: Remaining time
-                      entity: sensor.a1_03919c452905439_temps_restant
+                      entity: sensor.x2d_20p5bj662600900_print_status
                       icon: mdi:timelapse
                       hide_when_parent_unavailable: false
                       visibility:
                         - condition: state
-                          entity: sensor.a1_03919c452905439_etat_de_l_impression
+                          entity: sensor.x2d_20p5bj662600900_print_status
                           state_not: offline
                         - condition: state
-                          entity: sensor.a1_03919c452905439_etat_de_l_impression
+                          entity: sensor.x2d_20p5bj662600900_print_status
                           state_not: idle
                         - condition: state
-                          entity: sensor.a1_03919c452905439_temps_restant
+                          entity: sensor.x2d_20p5bj662600900_remaining_time
                           state_not: unavailable
                       state_content: state
                     - entity: light.3d_printer
@@ -654,12 +654,12 @@ views:
                   blur: 20
                 icon_border_progress:
                   - button: sub-button-1
-                    source: sensor.a1_03919c452905439_progression_de_l_impression
+                    source: sensor.x2d_20p5bj662600900_print_progress
                     invert: false
                     interpolate_colors: false
                     condition:
                       - condition: numeric_state
-                        entity_id: sensor.a1_03919c452905439_progression_de_l_impression
+                        entity_id: sensor.x2d_20p5bj662600900_print_progress
                         below: 100
                 slider_fill_orientation: left
                 slider_value_position: right
@@ -1133,7 +1133,6 @@ views:
             entity: light.salon
             show_icon: true
             name: TV
-            show_last_changed: false
             tap_action:
               action: none
             double_tap_action:
@@ -1227,30 +1226,6 @@ views:
                 sub_button:
                   main: []
                   bottom: []
-                grid_options:
-                  columns: 12
-              - type: custom:bubble-card
-                card_type: button
-                entity: input_boolean.f1_track_status_light
-                tap_action:
-                  action: toggle
-                double_tap_action:
-                  action: none
-                hold_action:
-                  action: more-info
-                button_action:
-                  double_tap_action:
-                    action: none
-                show_state: true
-                name: F1 track status automation
-                button_type: switch
-                sub_button:
-                  main: []
-                  bottom: []
-                modules:
-                  - icon_color
-                icon_color:
-                  color: white
                 grid_options:
                   columns: 12
               - type: custom:bubble-card
@@ -1457,8 +1432,8 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
-                entity: binary_sensor.a1_03919c452905439_etat
-                name: Bambu Lab A1
+                entity: sensor.x2d_20p5bj662600900_print_status
+                name: Bambu Lab X2D
                 show_name: true
                 force_icon: false
                 show_last_changed: true
@@ -1484,7 +1459,7 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
-                entity: sensor.a1_03919c452905439_progression_de_l_impression
+                entity: sensor.x2d_20p5bj662600900_print_progress
                 name: A1 - Print progress
                 icon: phu:3dprinter-printing
                 grid_options:
@@ -1492,7 +1467,7 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
-                entity: sensor.a1_03919c452905439_temps_restant
+                entity: sensor.x2d_20p5bj662600900_remaining_time
                 name: A1 - Remaining time
                 icon: phu:bambu-lab-alt
                 force_icon: false
@@ -1506,9 +1481,9 @@ views:
                 show_name: true
                 camera_view: auto
                 type: picture-entity
-                entity: camera.a1_03919c452905439_camera
-                name: Bambu Lab A1
-                camera_image: camera.a1_03919c452905439_camera
+                entity: camera.x2d_20p5bj662600900_camera
+                name: Bambu Lab X2D
+                camera_image: camera.x2d_20p5bj662600900_camera
                 aspect_ratio: '16:9'
                 grid_options:
                   columns: 12
@@ -1832,7 +1807,7 @@ views:
         visibility:
           - condition: state
             entity: sensor.lave_vaisselle_operation_state
-            state: Run
+            state: run
     cards: []
     icon: mdi:home
     type: sections
