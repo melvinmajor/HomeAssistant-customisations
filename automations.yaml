@@ -1,7 +1,7 @@
 ## Home Assistant automations.yaml configuration file.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 06/12/2026 (DD/MM/YYYY)
+# Last updated: 07/12/2026 (DD/MM/YYYY)
 
 - id: '1726612228090'
   alias: Entrance light motion at night
@@ -1919,3 +1919,71 @@
     alias: If Home then play audio announcement
   mode: queued
   max: 5
+- id: '1796667899825'
+  alias: Entrance light safety shutdown
+  description: Turn off entrance lights if no motion is detected for 5 minutes.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.hue_motion_sensor_2_mouvement
+    from: 'on'
+    to: 'off'
+    for: 00:05:00
+    id: bureau
+  - trigger: state
+    entity_id: binary_sensor.detecteur_entree_mouvement
+    from: 'on'
+    to: 'off'
+    for: 00:05:00
+    id: chambre
+  - trigger: state
+    entity_id: input_boolean.entrance_light_override
+    from: 'on'
+    to: 'off'
+    id: override_disabled
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{\n  is_state('input_boolean.entrance_light_override', 'off')\n
+          \ and\n  is_state('binary_sensor.hue_motion_sensor_2_mouvement', 'off')\n
+          \ and\n  (as_timestamp(now()) -\n  as_timestamp(states.binary_sensor.hue_motion_sensor_2_mouvement.last_changed))
+          >= 300\n}}\n"
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.couloir_cote_bureau
+    - conditions:
+      - condition: template
+        value_template: "{{\n  is_state('input_boolean.entrance_light_override', 'off')\n
+          \ and\n  is_state('binary_sensor.detecteur_entree_mouvement', 'off')\n  and\n
+          \ (as_timestamp(now()) -\n  as_timestamp(states.binary_sensor.detecteur_entree_mouvement.last_changed))
+          >= 300\n}}\n"
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.couloir_cote_chambre
+  mode: restart
+- id: '1796668394822'
+  alias: Home - Turn off all lights when away
+  description: Ensure all lights are turned off when everyone leaves home.
+  triggers:
+  - trigger: state
+    entity_id:
+    - person.yoline
+    - person.melvin
+    to: away
+  conditions:
+  - condition: state
+    entity_id: person.yoline
+    state: away
+  - condition: state
+    entity_id: person.melvin
+    state: away
+  actions:
+  - action: automation.trigger
+    target:
+      entity_id: automation.turn_off_lights
+    data:
+      skip_condition: false
+  mode: single

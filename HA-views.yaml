@@ -1,7 +1,7 @@
 ## Home Assistant views used for the 'Home' page used as Overview page.
 # GitHub repo: <https://github.com/melvinmajor/HomeAssistant-customisations>
 # Author: Melvin Campos Casares
-# Last updated: 06/12/2026 (DD/MM/YYYY)
+# Last updated: 07/12/2026 (DD/MM/YYYY)
 
 kiosk_mode:
   non_admin_settings:
@@ -613,7 +613,7 @@ views:
                 sub_button:
                   main:
                     - name: Remaining time
-                      entity: sensor.x2d_20p5bj662600900_print_status
+                      entity: sensor.x2d_20p5bj662600900_remaining_time
                       icon: mdi:timelapse
                       hide_when_parent_unavailable: false
                       visibility:
@@ -1420,13 +1420,13 @@ views:
                   }
                 name: 3D Printer
                 sub_button:
-                  - tap_action:
-                      action: navigate
-                      navigation_path: '#3dprinter_Popup'
-                    show_name: false
-                    icon: mdi:dots-horizontal
-                    show_state: false
-                    show_attribute: false
+                  main:
+                    - tap_action:
+                        action: navigate
+                        navigation_path: '#3dprinter_Popup'
+                      show_name: false
+                      icon: mdi:dots-horizontal
+                  bottom: []
                 grid_options:
                   columns: 12
               - type: custom:bubble-card
@@ -1460,7 +1460,7 @@ views:
                 card_type: button
                 button_type: state
                 entity: sensor.x2d_20p5bj662600900_print_progress
-                name: A1 - Print progress
+                name: Print progress
                 icon: phu:3dprinter-printing
                 grid_options:
                   columns: 6
@@ -1468,15 +1468,15 @@ views:
                 card_type: button
                 button_type: state
                 entity: sensor.x2d_20p5bj662600900_remaining_time
-                name: A1 - Remaining time
+                name: Remaining time
                 icon: phu:bambu-lab-alt
                 force_icon: false
-                show_last_changed: false
                 sub_button:
                   main: []
                   bottom: []
                 grid_options:
                   columns: 6
+                state_content: state
               - show_state: true
                 show_name: true
                 camera_view: auto
